@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aviator Analyzer Pro</title>
+<style>
+body {
+  background: #101522;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 15px;
+}
+.container {
+  max-width: 450px;
+  margin: auto;
+}
+h1 {color: #ff3030;}
+.card {
+  background: #202b40;
+  padding: 20px;
+  border-radius: 15px;
+  margin: 15px 0;
+}
+input {
+  width: 85%;
+  padding: 13px;
+  border-radius: 8px;
+  border: none;
+  font-size: 18px;
+  text-align: center;
+}
+button {
+  background: #e83232;
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 8px;
+  font-size: 17px;
+  margin: 10px;
+}
+.result {
+  font-size: 25px;
+  color: #00e69a;
+  font-weight: bold;
+}
+.small {color: #bbb; font-size: 13px;}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>✈ AVIATOR ANALYZER PRO</h1>
+<p>Uchambuzi wa matokeo kwa Kiswahili</p>
+
+<div class="card">
+<h3>Ingiza matokeo ya mwisho</h3>
+<input id="crash" type="number" step="0.01"
+placeholder="Mfano: 2.45">
+<br>
+<button onclick="ongeza()">ONGEZA MATOKEO</button>
+</div>
+
+<div class="card">
+<h3>Uchambuzi wa matokeo</h3>
+<p id="count">Matokeo: 0</p>
+<p class="result" id="average">Wastani: --</p>
+<p id="status">Subiri matokeo...</p>
+<button onclick="chambua()">CHAMBUA</button>
+</div>
+
+<div class="card">
+<h3>Historia ya matokeo</h3>
+<div id="history">Hakuna matokeo bado</div>
+<button onclick="futa()">FUTA HISTORIA</button>
+</div>
+
+<p class="small">
+Tahadhari: Uchambuzi huu hauwezi kutabiri kwa uhakika
+matokeo yajayo ya Aviator. Cheza kwa uwajibikaji.
+</p>
+</div>
+
+<script>
+let matokeo = [];
+
+function ongeza() {
+ let value = parseFloat(document.getElementById("crash").value);
+
+ if (!Number.isFinite(value) || value < 1) {
+   alert("Ingiza matokeo halali kuanzia 1.00");
+   return;
+ }
+
+ matokeo.unshift(value);
+ document.getElementById("crash").value = "";
+ onyesha();
+}
+
+function onyesha() {
+ document.getElementById("count").innerText =
+ "Matokeo: " + matokeo.length;
+
+ document.getElementById("history").innerHTML =
+ matokeo.map(x => x.toFixed(2) + "x").join(" | ");
+
+ if (matokeo.length === 0) {
+   document.getElementById("history").innerText =
+   "Hakuna matokeo bado";
+ }
+}
+
+function chambua() {
+ if (matokeo.length === 0) {
+   alert("Weka matokeo kwanza");
+   return;
+ }
+
+ let jumla = matokeo.reduce((a,b) => a+b,0);
+ let wastani = jumla / matokeo.length;
+
+ document.getElementById("ana verage").innerText =
+ "Wastani: " + wastani.toFixed(2) + "x";
+
+ let low = matokeo.filter(x => x < 2).length;
+ let high = matokeo.filter(x => x >= 2).length;
+
+ document.getElementById("status").innerText =
+ "Chini ya 2x: " + low +
+ " | 2x au zaidi: " + high;
+}
+
+function futa() {
+ matokeo = [];
+ onyesha();
+ document.getElementById("average").innerText = "Wastani: --";
+ document.getElementById("status").innerText = "Subiri matokeo...";
+}
+</script>
+</body>
+</html>
